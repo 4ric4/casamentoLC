@@ -13,7 +13,7 @@ import RsvpSection from './components/RsvpSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const event = new WeddingEvent()
-const isAdminPage = window.location.pathname.replace(/\/+$/, '') === '/admin'
+const isAdminPage = window.location.pathname.replace(/\/+$/, '') === '/convidados'
 </script>
 
 <template>

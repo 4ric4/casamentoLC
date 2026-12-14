@@ -6,12 +6,6 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
-    }
-
     match /rsvps/{rsvpId} {
       allow create: if request.resource.data.keys().hasOnly([
           'name', 'whatsapp', 'notes', 'invitationType', 'childrenCount', 'createdAt'
@@ -31,16 +25,12 @@ service cloud.firestore {
         && request.resource.data.childrenCount is int
         && request.resource.data.childrenCount >= 0
         && request.resource.data.childrenCount <= 20
-        && request.resource.data.createdAt is timestamp;
+        && request.resource.data.createdAt == request.time;
 
-      allow read: if isAdmin();
-      allow update, delete: if false;
+      allow read: if signedIn();
+      allow delete: if signedIn();
+      allow update: if false;
     }
 
-    match /admins/{adminUid} {
-      allow get: if signedIn() && request.auth.uid == adminUid;
-      allow list: if isAdmin();
-      allow create, update, delete: if false;
-    }
   }
 }

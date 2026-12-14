@@ -1,8 +1,8 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
-  getDoc,
   getDocs,
   getFirestore,
   orderBy,
@@ -24,12 +24,12 @@ export async function saveRsvp({ name, whatsapp, notes, invitationType, children
   })
 }
 
-export async function fetchAdminMembership(uid) {
-  return getDoc(doc(db, 'admins', uid))
-}
-
 export async function fetchRsvps() {
   const rsvpsQuery = query(collection(db, 'rsvps'), orderBy('createdAt', 'desc'))
   const snapshot = await getDocs(rsvpsQuery)
   return snapshot.docs.map((entry) => ({ id: entry.id, ...entry.data() }))
+}
+
+export async function deleteRsvp(id) {
+  return deleteDoc(doc(db, 'rsvps', id))
 }
