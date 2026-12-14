@@ -4,6 +4,7 @@ import { firebaseConfigured } from '../firebase/client.js'
 
 const invitationType = ref('individual')
 const guestName = ref('')
+const secondGuestName = ref('')
 const whatsapp = ref('')
 const notes = ref('')
 const childrenCount = ref(0)
@@ -24,6 +25,7 @@ async function confirmAttendance() {
     const { saveRsvp } = await import('../firebase/firestoreClient.js')
     await saveRsvp({
       name: guestName.value.trim(),
+      secondName: invitationType.value === 'family' ? secondGuestName.value.trim() : '',
       whatsapp: whatsapp.value.trim(),
       notes: notes.value.trim(),
       invitationType: invitationType.value,
@@ -50,7 +52,8 @@ async function confirmAttendance() {
           <button type="button" role="tab" :aria-selected="invitationType === 'family'" :class="{ active: invitationType === 'family' }" @click="invitationType = 'family'">CASAL OU FAMÍLIA</button>
         </div>
         <form class="rsvp-form" @submit.prevent="confirmAttendance">
-          <label>NOME COMPLETO <span>*</span><input v-model="guestName" required placeholder="Como podemos chamar você?" /></label>
+          <label>{{ invitationType === 'family' ? 'NOME COMPLETO (1º CONVIDADO)' : 'NOME COMPLETO' }} <span>*</span><input v-model="guestName" required placeholder="Como podemos chamar você?" /></label>
+          <label v-if="invitationType === 'family'">NOME COMPLETO (2º CONVIDADO) <span>*</span><input v-model="secondGuestName" required placeholder="Nome da segunda pessoa" /></label>
           <label>WHATSAPP <span>*</span><input v-model="whatsapp" required type="tel" placeholder="(00) 00000-0000" /></label>
           <div v-if="invitationType === 'family'" class="children-field">
             <div><strong>QUANTIDADE DE CRIANÇAS</strong><small>Até 7 anos de idade</small></div>

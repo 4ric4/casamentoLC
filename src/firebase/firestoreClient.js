@@ -13,9 +13,10 @@ import { firebaseApp } from './client.js'
 
 export const db = firebaseApp ? getFirestore(firebaseApp) : null
 
-export async function saveRsvp({ name, whatsapp, notes, invitationType, childrenCount }) {
+export async function saveRsvp({ name, secondName, whatsapp, notes, invitationType, childrenCount }) {
   return addDoc(collection(db, 'rsvps'), {
     name,
+    secondName,
     whatsapp,
     notes,
     invitationType,

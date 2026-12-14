@@ -8,20 +8,25 @@ service cloud.firestore {
 
     match /rsvps/{rsvpId} {
       allow create: if request.resource.data.keys().hasOnly([
-          'name', 'whatsapp', 'notes', 'invitationType', 'childrenCount', 'createdAt'
+          'name', 'secondName', 'whatsapp', 'notes', 'invitationType', 'childrenCount', 'createdAt'
         ])
         && request.resource.data.keys().hasAll([
-          'name', 'whatsapp', 'notes', 'invitationType', 'childrenCount', 'createdAt'
+          'name', 'secondName', 'whatsapp', 'notes', 'invitationType', 'childrenCount', 'createdAt'
         ])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 120
+        && request.resource.data.secondName is string
+        && request.resource.data.secondName.size() <= 120
         && request.resource.data.whatsapp is string
         && request.resource.data.whatsapp.size() >= 8
         && request.resource.data.whatsapp.size() <= 24
         && request.resource.data.notes is string
         && request.resource.data.notes.size() <= 250
         && request.resource.data.invitationType in ['individual', 'family']
+        && (request.resource.data.invitationType == 'family'
+          ? request.resource.data.secondName.size() >= 2
+          : request.resource.data.secondName == '')
         && request.resource.data.childrenCount is int
         && request.resource.data.childrenCount >= 0
         && request.resource.data.childrenCount <= 20

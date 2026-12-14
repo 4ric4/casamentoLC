@@ -20,8 +20,12 @@ let authUnsubscribe
 const filteredEntries = computed(() => {
   const query = appliedSearchName.value.trim().toLocaleLowerCase('pt-BR')
   if (!query) return entries.value
-  return entries.value.filter((entry) => entry.name.toLocaleLowerCase('pt-BR').includes(query))
+  return entries.value.filter((entry) => `${entry.name} ${entry.secondName || ''}`.toLocaleLowerCase('pt-BR').includes(query))
 })
+
+function guestNames(entry) {
+  return [entry.name, entry.secondName].filter(Boolean).join(' & ')
+}
 
 onMounted(() => {
   if (!firebaseConfigured) return
@@ -102,9 +106,9 @@ function csvCell(value) {
 }
 
 function exportSpreadsheet() {
-  const headers = ['Convidado', 'WhatsApp', 'Tipo de convite', 'Crianças', 'Observações', 'Recebido em']
+  const headers = ['Convidado(s)', 'WhatsApp', 'Tipo de convite', 'Crianças', 'Observações', 'Recebido em']
   const rows = filteredEntries.value.map((entry) => [
-    entry.name,
+    guestNames(entry),
     entry.whatsapp,
     entry.invitationType === 'family' ? 'Casal ou família' : 'Individual',
     entry.childrenCount,
@@ -188,7 +192,7 @@ function searchGuests() {
           <thead><tr><th>Convidado</th><th>WhatsApp</th><th>Convite</th><th>Crianças</th><th>Observações</th><th>Recebido</th><th>Ação</th></tr></thead>
           <tbody>
             <tr v-for="entry in filteredEntries" :key="entry.id">
-              <td>{{ entry.name }}</td><td>{{ entry.whatsapp }}</td><td>{{ entry.invitationType === 'family' ? 'Casal ou família' : 'Individual' }}</td><td>{{ entry.childrenCount }}</td><td>{{ entry.notes || '—' }}</td><td>{{ formatDate(entry.createdAt) }}</td><td><button class="admin-delete" type="button" :disabled="deletingId === entry.id" @click="removeEntry(entry)">{{ deletingId === entry.id ? 'REMOVENDO…' : 'REMOVER' }}</button></td>
+              <td>{{ guestNames(entry) }}</td><td>{{ entry.whatsapp }}</td><td>{{ entry.invitationType === 'family' ? 'Casal ou família' : 'Individual' }}</td><td>{{ entry.childrenCount }}</td><td>{{ entry.notes || '—' }}</td><td>{{ formatDate(entry.createdAt) }}</td><td><button class="admin-delete" type="button" :disabled="deletingId === entry.id" @click="removeEntry(entry)">{{ deletingId === entry.id ? 'REMOVENDO…' : 'REMOVER' }}</button></td>
             </tr>
           </tbody>
         </table>
