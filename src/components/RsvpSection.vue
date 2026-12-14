@@ -1,0 +1,40 @@
+<script setup>
+import { computed, ref } from 'vue'
+
+const invitationType = ref('individual')
+const guestName = ref('')
+const whatsapp = ref('')
+const notes = ref('')
+const childrenCount = ref(0)
+const submitted = ref(false)
+const remaining = computed(() => 250 - notes.value.length)
+
+function confirmAttendance() { submitted.value = true }
+</script>
+
+<template>
+  <section id="rsvp" class="rsvp-section section-pad">
+    <div class="section-wrap rsvp-wrap">
+      <div class="eyebrow">SUA PRESENÇA É ESSENCIAL</div>
+      <h2>Confirmação de Presença</h2>
+      <p class="section-intro">Por favor, confirme sua presença para organizarmos tudo com muito carinho.</p>
+      <div class="rsvp-card">
+        <div class="invite-tabs" role="tablist" aria-label="Tipo de convite">
+          <button type="button" role="tab" :aria-selected="invitationType === 'individual'" :class="{ active: invitationType === 'individual' }" @click="invitationType = 'individual'">INDIVIDUAL</button>
+          <button type="button" role="tab" :aria-selected="invitationType === 'family'" :class="{ active: invitationType === 'family' }" @click="invitationType = 'family'">CASAL OU FAMÍLIA</button>
+        </div>
+        <form class="rsvp-form" @submit.prevent="confirmAttendance">
+          <label>NOME COMPLETO <span>*</span><input v-model="guestName" required placeholder="Como podemos chamar você?" /></label>
+          <label>WHATSAPP <span>*</span><input v-model="whatsapp" required type="tel" placeholder="(00) 00000-0000" /></label>
+          <div v-if="invitationType === 'family'" class="children-field">
+            <div><strong>QUANTIDADE DE CRIANÇAS</strong><small>Até 7 anos de idade</small></div>
+            <div class="counter"><button type="button" aria-label="Diminuir quantidade de crianças" :disabled="childrenCount === 0" @click="childrenCount = Math.max(0, childrenCount - 1)">−</button><span>{{ childrenCount }}</span><button type="button" aria-label="Aumentar quantidade de crianças" @click="childrenCount += 1">+</button></div>
+          </div>
+          <label>OBSERVAÇÕES <small>(opcional)</small><textarea v-model="notes" maxlength="250" rows="3" placeholder="Alguma informação que gostaria de compartilhar?"></textarea><small class="char-count">{{ remaining }} caracteres restantes</small></label>
+          <button class="button button-dark submit-button" type="submit">{{ submitted ? 'PRESENÇA CONFIRMADA ✓' : 'CONFIRMAR PRESENÇA' }}</button>
+          <p v-if="submitted" class="success-message" role="status">Obrigado, {{ guestName }}! O formulário foi preenchido. Para registrar confirmações, conecte esta página a um serviço de RSVP.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</template>
