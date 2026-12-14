@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import pixQr from '../../pix-qr.png'
 
-const pixKey = '074.858.971-60'
+const pixKey = '00020126330014BR.GOV.BCB.PIX0111074858971605204000053039865802BR5925Leandro de oliveira Corde6008Brasilia62070503***63048BAA'
 const pixCopied = ref(false)
 const pixCopyFailed = ref(false)
 
@@ -47,9 +47,9 @@ async function copyPixKey() {
         <img :src="pixQr" alt="QR Code Pix enviado pelos noivos" class="pix-qr" />
         <p class="pix-caption">Escaneie o QR Code com o app do seu banco</p>
         <div class="pix-key-block">
-          <span>CHAVE PIX (CPF)</span>
-          <strong>{{ pixKey }}</strong>
-          <button type="button" class="copy-pix-button" @click="copyPixKey">{{ pixCopied ? 'CHAVE COPIADA ✓' : pixCopyFailed ? 'NÃO FOI POSSÍVEL COPIAR' : 'COPIAR CHAVE PIX' }}</button>
+          <span>PIX COPIA E COLA</span>
+          <strong>074.858.971-60</strong>
+          <button type="button" class="copy-pix-button" @click="copyPixKey">{{ pixCopied ? 'PIX COPIADO ✓' : pixCopyFailed ? 'NÃO FOI POSSÍVEL COPIAR' : 'COPIAR CHAVE PIX' }}</button>
         </div>
         <div class="pix-heart">♡</div>
         <p class="pix-thanks">Muito obrigado por fazer parte<br />da nossa história.</p>

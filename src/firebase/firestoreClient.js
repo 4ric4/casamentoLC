@@ -1,0 +1,35 @@
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  orderBy,
+  query,
+  serverTimestamp,
+} from 'firebase/firestore/lite'
+import { firebaseApp } from './client.js'
+
+export const db = firebaseApp ? getFirestore(firebaseApp) : null
+
+export async function saveRsvp({ name, whatsapp, notes, invitationType, childrenCount }) {
+  return addDoc(collection(db, 'rsvps'), {
+    name,
+    whatsapp,
+    notes,
+    invitationType,
+    childrenCount,
+    createdAt: serverTimestamp(),
+  })
+}
+
+export async function fetchAdminMembership(uid) {
+  return getDoc(doc(db, 'admins', uid))
+}
+
+export async function fetchRsvps() {
+  const rsvpsQuery = query(collection(db, 'rsvps'), orderBy('createdAt', 'desc'))
+  const snapshot = await getDocs(rsvpsQuery)
+  return snapshot.docs.map((entry) => ({ id: entry.id, ...entry.data() }))
+}
