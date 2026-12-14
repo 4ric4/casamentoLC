@@ -17,7 +17,7 @@ function closeMenu() {
       <a href="#presentes">Presentes</a>
     </nav>
     <div class="header-actions">
-      <a class="button button-gold header-rsvp" href="#rsvp">CONFIRMAR PRESENÇA</a>
+      <a class="button button-gold header-rsvp desktop-rsvp" href="#rsvp">CONFIRMAR PRESENÇA</a>
       <button
         class="menu-toggle"
         type="button"
@@ -33,6 +33,7 @@ function closeMenu() {
       <a href="#historia" @click="closeMenu">Nossa história</a>
       <a href="#cerimonia" @click="closeMenu">O grande dia</a>
       <a href="#presentes" @click="closeMenu">Presentes</a>
+      <a class="mobile-rsvp" href="#rsvp" @click="closeMenu">Confirmar presença</a>
     </nav>
   </header>
 </template>
